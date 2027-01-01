@@ -1,3 +1,4 @@
+import {closeBend} from "./bend.mjs";
 // Solve a U bend of constant-pitch links between the measured end pins.
 // The straight portions share the remaining length as the carriage travels.
 function angles(n, middle, width) {
@@ -16,15 +17,17 @@ export function pose(spec, d) {
   const lengths = links.map(l => Math.hypot(...sub(l.b,l.a)));
   const n=links.length, [u,v]=sub(to,from);
   const total = a => a.map((x,i)=>unit(x).map(q=>q*lengths[i])).reduce(add,[0,0]);
-  let middle=(n+u/20)/2, width=Math.PI*v/40;
+  const pitch=spec.pitch||20;
+  let middle=(n+u/pitch)/2, width=Math.PI*v/(2*pitch);
   // Ease out small deviations from a semicircle in the parked assembly.
   const weight=Math.max(0,1-Math.abs(d)/30);
   const prior=links.map(l=>angle(sub(l.b,l.a)));
-  const nominal=angles(n,(n+(end[0]-start[0])/20)/2,Math.PI*(end[1]-start[1])/40);
+  const nominal=angles(n,(n+(end[0]-start[0])/pitch)/2,Math.PI*(end[1]-start[1])/(2*pitch));
   const correction=prior.map((a,i)=>weight*angle(unit(a-nominal[i])));
   const shape=(m,w)=>angles(n,m,w).map((a,i)=>a+correction[i]);
   for(let k=0;k<14;k++){
-    const a=shape(middle,width), sum=total(a);
+    const initial=shape(middle,width);
+    const a=spec.pitch?closeBend(initial,middle,lengths,total,u,v):initial, sum=total(a);
     const [dx,dy]=sub([u,v],sum);
     if(Math.hypot(dx,dy)<.00001){
       let p=from;
@@ -54,12 +57,14 @@ export function carriers(THREE, specs, moving) {
     for(const s of specs){
       const axis=new THREE.Vector3(...s.u).cross(new THREE.Vector3(...s.v));
       for(const l of pose(s,j[s.axis])){
-        const o=nodes.get(l.name), m=o.matrix;
+        for(const name of s.members?.[l.name]||[l.name]){
+        const o=nodes.get(name), m=o.matrix;
         m.makeRotationAxis(axis,l.rotation);
         const offset=vector(s,l.from).sub(vector(s,l.pin).applyMatrix4(m));
         if(s.axis==='x') offset.z+=j.z;
         m.setPosition(offset);
         o.matrixWorldNeedsUpdate=true;
+        }
       }
     }
   };

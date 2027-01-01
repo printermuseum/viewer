@@ -12,7 +12,16 @@ Each brand has its own repo with its models, prints and guides. Their pages load
 
 | Brand | Site | Files |
 |---|---|---|
+| Creality | [creality-models](https://printermuseum.github.io/creality-models/) | [GitHub](https://github.com/printermuseum/creality-models) |
+| E3D | [e3d-models](https://printermuseum.github.io/e3d-models/) | [GitHub](https://github.com/printermuseum/e3d-models) |
+| LulzBot | [lulzbot-models](https://printermuseum.github.io/lulzbot-models/) | [GitHub](https://github.com/printermuseum/lulzbot-models) |
+| MakerBot | [makerbot-models](https://printermuseum.github.io/makerbot-models/) | [GitHub](https://github.com/printermuseum/makerbot-models) |
 | Printrbot | [printrbot-models](https://printermuseum.github.io/printrbot-models/) | [GitHub](https://github.com/printermuseum/printrbot-models) |
+| Prusa | [prusa-models](https://printermuseum.github.io/prusa-models/) | [GitHub](https://github.com/printermuseum/prusa-models) |
+| RepRap family | [reprap-models](https://printermuseum.github.io/reprap-models/) | [GitHub](https://github.com/printermuseum/reprap-models) |
+| SeeMeCNC | [seemecnc-models](https://printermuseum.github.io/seemecnc-models/) | [GitHub](https://github.com/printermuseum/seemecnc-models) |
+| Ultimaker | [ultimaker-models](https://printermuseum.github.io/ultimaker-models/) | [GitHub](https://github.com/printermuseum/ultimaker-models) |
+| Single designers and small makers | [other-models](https://printermuseum.github.io/other-models/) | [GitHub](https://github.com/printermuseum/other-models) |
 
 ## Put one in your page
 

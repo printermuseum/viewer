@@ -25,6 +25,9 @@ assert.throws(()=>mesh(i=>i, {attributes:{POSITION:[0,0,0],NORMAL:[0,0,1]},indic
 for(const {model} of index.models) {
   const base="models/"+model+"/";
   const stub=json(base+"motion.json");
+  // the model page reads the view buttons from motion.json, the guide reads machine.json
+  let own={}; try{own=json(base+"machine.json")}catch{}
+  if(own.views && stub.machine.views) assert.deepEqual(stub.machine.views,own.views,model+": motion.json and machine.json have different view buttons");
   // the BigBox IDEX keeps one motion file for each way to build it
   const builds=stub.machine.special==="bigbox-idex"?["bowden","direct"].map(v=>JSON.parse(gunzipSync(read(base+v+".json.gz")))):[stub];
   // A model is a recreation (the maker's parts exactly as the maker made them) or a mod with a name on it. See ADDING.md, "Recreation or mod".

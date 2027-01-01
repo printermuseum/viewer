@@ -1,13 +1,15 @@
 // Packed linear data, both faces seen from +Z. No colour conversion on upload.
 import * as THREE from "./lib/three.module.js";
 
-function face(texture) {
+function face(texture, maskColor) {
   texture.anisotropy = 1;
   const material = new THREE.MeshStandardMaterial({
     map: texture,
     roughness: 1, alphaTest: .5
   });
   material.onBeforeCompile = shader => {
+    if(maskColor) shader.uniforms.boardMask={value:new THREE.Color(maskColor)};
+    shader.fragmentShader = (maskColor?"uniform vec3 boardMask;\n":"") + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace("#include <map_fragment>", `
       vec4 board = texture2D(map, vMapUv);
       float tin = 1.0 - smoothstep(.24, .38, board.g);
@@ -15,13 +17,14 @@ function face(texture) {
                       smoothstep(.13,.69,board.r));
       vec3 finish = mix(mask, vec3(.584,.571,.527), tin);
       diffuseColor = vec4(mix(finish, vec3(.922,.888,.791), board.b), board.a);
-    `).replace("#include <roughnessmap_fragment>", "float roughnessFactor = board.g;")
+    `).replace(maskColor?"vec3(.00368,.00402,.00478)":"__no_mask_override__","boardMask * .6").replace(maskColor?"vec3(.00913,.01033,.01161)":"__no_mask_override__","boardMask").replace("#include <roughnessmap_fragment>", "float roughnessFactor = board.g;")
       .replace("#include <metalnessmap_fragment>", "float metalnessFactor = .45 * tin;");
   };
+  material.customProgramCacheKey=()=>maskColor?"board-mask-color":"board-mask-original";
   return material;
 }
 
-async function baked(url, [w,h,t]) {
+async function baked(url, [w,h,t], maskColor) {
   const loader = new THREE.TextureLoader();
   const maps = await Promise.all(["top","bottom"].map(side=>loader.loadAsync(url+side+".webp")));
   const group = new THREE.Group();
@@ -37,7 +40,7 @@ async function baked(url, [w,h,t]) {
       const uv = plane.attributes.uv;
       for(let j=0;j<uv.count;j++) uv.setX(j,1-uv.getX(j));
     }
-    const mesh = new THREE.Mesh(plane,face(map));
+    const mesh = new THREE.Mesh(plane,face(map,maskColor));
     mesh.position.set(w/2,h/2,i?0:t);
     group.add(mesh);
   });
@@ -46,7 +49,7 @@ async function baked(url, [w,h,t]) {
 
 export async function artwork(board, base) {
   const config = board.artwork;
-  const group = await baked(base + config.folder + "/", config.size);
+  const group = await baked(base + config.folder + "/", config.size,config.mask);
   group.applyMatrix4(new THREE.Matrix4().fromArray(board.place));
   // The export batches some pad faces with taller header pins of the same colour.
   const inverse=group.matrix.clone().invert(), point=new THREE.Vector3();

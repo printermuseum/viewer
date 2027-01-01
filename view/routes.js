@@ -1,3 +1,4 @@
+import {line as legacyLine} from "./cable.js";
 import {follow} from "./follow.mjs";
 import {path} from "./channels.mjs";
 import {bowline} from "./bowline.mjs";
@@ -6,6 +7,7 @@ import {serviceBow} from "./service.mjs";
 // Grid order is outer axis first. Preserve the single-axis lerp (including
 // its floating point operation order) for existing recordings.
 export function sampleCable(c,j,Vector3,state) {
+  if(c.by2) return legacyLine(c,j).map(p=>new Vector3(...p));
   if(c.bow!==undefined) return bowline(c,j,Vector3,state);
   
   if(c.route){

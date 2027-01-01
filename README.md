@@ -12,6 +12,7 @@ Each brand has its own repo with its models, prints and guides. Their pages load
 
 | Brand | Site | Files |
 |---|---|---|
+| Bambu Lab | [bambu-models](https://printermuseum.github.io/bambu-models/) | [GitHub](https://github.com/printermuseum/bambu-models) |
 | Creality | [creality-models](https://printermuseum.github.io/creality-models/) | [GitHub](https://github.com/printermuseum/creality-models) |
 | E3D | [e3d-models](https://printermuseum.github.io/e3d-models/) | [GitHub](https://github.com/printermuseum/e3d-models) |
 | LulzBot | [lulzbot-models](https://printermuseum.github.io/lulzbot-models/) | [GitHub](https://github.com/printermuseum/lulzbot-models) |

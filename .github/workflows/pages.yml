@@ -18,7 +18,7 @@ jobs:
           node tests/panel/check.mjs
           python3 -B -m unittest discover -s tests
       - name: Put the site together
-        run: mkdir _site && cp -r view index.html LICENSE _site/ && touch _site/.nojekyll
+        run: mkdir _site && cp -r view index.html card.jpg LICENSE _site/ && touch _site/.nojekyll
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
       - if: github.event_name != 'pull_request'

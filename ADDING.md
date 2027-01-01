@@ -83,7 +83,7 @@ python3 -m http.server -d /tmp/site
 
 Then open `http://localhost:8000/view/?sim=NAME`. `pages.py` wants a new folder each time.
 
-Each simulation, model and guide has its own page, so that a link to it shows its own picture. Make that picture with the server still running: `node ../viewer/tools/cards.mjs . http://localhost:8000 NAME`. The pages themselves are made when the site is published; don't commit them.
+Each simulation, model and guide has its own page, so that a link to it shows its own picture. Make that picture with the server still running: `node ../viewer/tools/cards.mjs . http://localhost:8000 NAME`. The pages themselves are made when the site is published; don't commit them. The front page has a card of its own too, `card.jpg` with up to six printers: `python3 ../viewer/tools/sitecard.py .` draws it again after you add a printer.
 
 ## 4. Run the Play with your own firmware
 

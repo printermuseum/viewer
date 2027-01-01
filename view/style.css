@@ -79,7 +79,7 @@ body.embed .back{display:none}
 }
 @media(max-width:365px){
   #bar:has(#sound) .st{width:34px}
-  #bar:has(#sound) #clock{font-size:11px}
+  #bar:has(#sound) #clock{font-size:12px}
   #bar:has(#sound) #speed b{width:34px!important;font-size:12px!important}
 }
 

@@ -236,7 +236,7 @@ export async function start(){
     #overview i{position:absolute;transform:translate(-50%,-50%);border:2px solid #00697c;box-shadow:0 0 0 2px white;border-radius:50%;width:22%;aspect-ratio:1}
     #parts small{display:block;font-weight:400}
     #guide #parts:has(button:nth-child(7)){grid-template-columns:repeat(3,1fr)}
-    #guide #parts:has(button:nth-child(7)) button{font-size:11px;min-width:0;overflow-wrap:anywhere}
+    #guide #parts:has(button:nth-child(7)) button{font-size:12px;min-width:0;overflow-wrap:anywhere}
     #guide #parts:has(button:nth-child(7)) canvas{width:25px;height:25px}
     #guide #speed{display:block}
     #guide #review{color:#a34419;font-weight:700}
@@ -260,13 +260,13 @@ export async function start(){
     #guide #photos:has(button:nth-of-type(4)){grid-template-columns:repeat(4,1fr)}
     #photos img{width:100%;height:100%;object-fit:cover;display:block}
     #photos b{position:absolute;right:3px;bottom:3px;background:#16303fd9;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;display:none}
-    #guide #photos small{grid-column:1/-1;font-size:11px;opacity:.8}
+    #guide #photos small{grid-column:1/-1;font-size:12px;opacity:.8}
     #guide #large{border:0;border-radius:12px;padding:12px;background:#fff;color:#193449;width:min(96vw,1240px);max-width:none;max-height:96dvh;overflow:auto}
     #large::backdrop,#answers::backdrop{background:#0b1720b8}
     #large img{display:block;width:100%;max-height:74dvh;object-fit:contain}
     #guide #large p{margin:8px 0;font-size:14px}
     #guide #large #credit{font-size:12px;opacity:.8}
-    #assembly small{position:absolute;bottom:8px;left:14px;font-size:11px;pointer-events:none}
+    #assembly small{position:absolute;bottom:6px;left:8px;max-width:calc(100% - 16px);padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--bg) 82%,transparent);font-size:12px;pointer-events:none}
     @media(max-width:750px){#guide{grid-template-columns:auto;grid-template-rows:46% minmax(0,1fr);font-size:14px}
       #guide aside{gap:5px;padding:10px 14px 0;max-height:64dvh}#guide h2{font-size:1.3em}#guide footer{gap:4px;padding:4px 0 10px}
       #guide #parts button{font-size:12px;padding:1px 4px}#parts canvas{width:36px;height:36px}}
@@ -284,7 +284,7 @@ export async function start(){
     #guide nav:has(#accept[hidden]){display:none}
     @media(max-width:750px){
       #guide{grid-template-columns:minmax(0,1fr)}
-      #guide #status{font-size:11px}
+      #guide #status{font-size:12px}
       #guide #parts button{min-width:0;overflow-wrap:anywhere}
       #guide nav button,#guide nav select{padding:4px;font-size:13px}
     }

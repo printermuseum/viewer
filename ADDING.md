@@ -41,6 +41,10 @@ Cables between moving parts: give the design a SolidCraft route with a length, t
 
 Every wire must reach its part at both ends. `machine.json` says under `wires` what each one ends in: `{"are": regex of the wires' names, "gap": 0.5, "ends": [[regex of wire names, regex of the parts at one end, regex of the parts at the other end], ...]}`. `tools/wire_ends.py MODEL_DIR` measures both ends of every wire in the packed model, in three places of the machine; `tools/build_model.py` runs it and gives no model if a wire ends in the air. `--list` shows the parts nearest to each end, to write the rules from.
 
+Nothing hangs in the air, also not when a switch of `show` is off: `tools/floating.py MODEL_DIR` (numpy, scipy) lists the parts that nothing holds, once with everything on and once with each switch off. `--fix` lets screws, nuts and ties go away with the cover they hold (it writes `show` on those parts in `motion.json`). Larger parts, and parts that float with everything on, are for you to correct in the model. Look at the picture with each switch off afterwards.
+
+`title` in `origin.json` is the line under the printer's name: the year and what tells this version from others ("2014, model 1408", "2009, by Ed Sells and the RepRap project"). Don't repeat the printer's name in it.
+
 ### Recreation or mod
 
 A model is one of two things, and its page says which:

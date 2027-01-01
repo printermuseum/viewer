@@ -1,0 +1,35 @@
+# Printer Museum viewer
+
+The one viewer behind the moving printers of the [Printer Museum Archives](https://printermuseum.xyz). It runs in the browser and shows three things:
+
+- **A printer to move by hand.** The model comes from the maker's own CAD. Each part follows the joint it has in the real machine, so screws and pulleys turn at their real ratio.
+- **A recorded print.** The firmware is the real one, running on a simulated control board. Each motor turns by the pulses it sent.
+- **A build guide.** The same model, put together step by step.
+
+## Where the printers are
+
+Each brand has its own repo with its models, prints and guides. Their pages load the viewer from here.
+
+| Brand | Site | Files |
+|---|---|---|
+| Printrbot | [printrbot-models](https://printermuseum.github.io/printrbot-models/) | [GitHub](https://github.com/printermuseum/printrbot-models) |
+
+## Put one in your page
+
+```html
+<iframe src="https://printermuseum.github.io/printrbot-models/view/?sim=printrbot-play-benchy&embed=1" width="100%" height="560" style="border:0" title="Printrbot Play printing a 3DBenchy"></iframe>
+```
+
+`?model=NAME` instead of `?sim=NAME` gives the machine alone. `&t=SECONDS` and `&speed=N` set where and how fast it starts, `&theme=light` or `dark` fixes the colours.
+
+## Add a printer
+
+See [ADDING.md](ADDING.md). Something wrong on a page, or a printer missing? [Open an issue](https://github.com/printermuseum/archives/issues) at the museum.
+
+## Licence
+
+Viewer and tools: MIT ([LICENSE](LICENSE)). `view/lib` is three.js, MIT ([its licence](view/lib/LICENSE-three)). The printers have their own licences, named in each brand's repo.
+
+## Who decides
+
+The account @raykholo maintains this project and decides what goes in. See [MAINTAINERS.md](MAINTAINERS.md).

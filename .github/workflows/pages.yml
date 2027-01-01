@@ -1,0 +1,25 @@
+name: Site
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+# One job, and a running one always finishes: a stopped run can leave the site half published.
+concurrency: { group: "site-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event_name != 'pull_request' && 'github-pages' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        run: |
+          python3 tools/pages.py --stamp && git diff --exit-code
+          node tests/panel/check.mjs
+          python3 -B -m unittest discover -s tests
+      - name: Put the site together
+        run: mkdir _site && cp -r view index.html LICENSE _site/ && touch _site/.nojekyll
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+      - if: github.event_name != 'pull_request'
+        uses: actions/deploy-pages@v4

@@ -3,7 +3,7 @@
 // names (a pattern) and colours (as in model.glb) say which parts; give one or both. The first entry that fits a part's colour wins.
 // kind: aluminium (plain bare metal, no lines), brushed (lines along `along`, only where a photo of the real part shows them), polished, anodised, powder, printed (layers across `along`, `layer` mm high), rubber.
 // clear = see-through acrylic, stronger where it is seen from the side. tinted = coloured see-through plastic: it filters the light from behind; tone = what white looks like through one sheet. plastic = smooth moulded plastic, steel = plain steel.
-// tone = the new colour. Every entry needs a photo of the real machine behind it.
+// on_top = true for a print on glass or on a frosted sheet: without it the sheet covers the print. tone = the new colour. Every entry needs a photo of the real machine behind it.
 const near=(a,b)=>a&&b&&a.every((v,i)=>Math.abs(v-b[i])<.004), KINDS={
   aluminium:{metal:.92,rough:.42,cloud:1}, brushed:{metal:.92,rough:.38,lines:1.7}, polished:{metal:.95,rough:.16}, anodised:{metal:.65,rough:.46,grain:.5},
   powder:{metal:0,rough:.52,grain:1}, printed:{metal:0,rough:.5,layers:1}, rubber:{metal:0,rough:.93,grain:.6},
@@ -48,6 +48,7 @@ const LAYERS=`
 `;
 export function finishLook(material,f){
   const k=KINDS[f.kind]; if(f.tone) material.color.setRGB(...f.tone); material.metalness=k.metal; material.roughness=f.rough??k.rough; material.side=2;
+  if(f.on_top) Object.assign(material,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-12});
   if(f.opacity!=null){material.opacity=f.opacity; material.transparent=true; material.depthWrite=false}
   if(f.kind==="clear"){material.transparent=true; material.depthWrite=false; material.opacity=1; if(!f.tone) material.color.setRGB(.86,.93,.96);
     material.customProgramCacheKey=()=>"finish clear"; material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n {float g=1.-abs(dot(normalize(normal),normalize(vViewPosition))); diffuseColor.a=mix(.13,.62,g*g*g);}")}; return}

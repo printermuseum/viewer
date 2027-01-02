@@ -30,15 +30,15 @@ Each brand has its own repo with its models, prints and guides. Their pages load
 <iframe src="https://printermuseum.github.io/printrbot-models/view/?sim=printrbot-play-benchy&embed=1" width="100%" height="560" style="border:0" title="Printrbot Play printing a 3DBenchy"></iframe>
 ```
 
-`?model=NAME` instead of `?sim=NAME` gives the machine alone. `&t=SECONDS` and `&speed=N` set where and how fast it starts, `&theme=light` or `dark` fixes the colours.
+`?model=NAME` instead of `?sim=NAME` gives the machine alone. `&t=SECONDS` and `&speed=N` set where and how fast it starts, `&theme=light` or `dark` fixes the colors.
 
 ## Add a printer
 
 See [ADDING.md](ADDING.md). Something wrong on a page, or a printer missing? [Open an issue](https://github.com/printermuseum/archives/issues) at the museum.
 
-## Licence
+## License
 
-Viewer and tools: MIT ([LICENSE](LICENSE)). `view/lib` is three.js, MIT ([its licence](view/lib/LICENSE-three)). The printers have their own licences, named in each brand's repo.
+Viewer and tools: MIT ([LICENSE](LICENSE)). `view/lib` is three.js, MIT ([its license](view/lib/LICENSE-three)). The printers have their own licenses, named in each brand's repo.
 
 ## Who decides
 

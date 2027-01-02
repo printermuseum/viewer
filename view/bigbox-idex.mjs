@@ -28,7 +28,7 @@ export function panel(axes,rows,hand,dirty,params){
     controls.append(select);
   }
   choice('variant',{bowden:'Bowden',direct:'Direct'});
-  choice('finish',{white:'White as Greg built it',birch:'Birch',blue:'Acrylic colours · Sapphire',red:'Acrylic colours · Chilli',grey:'Acrylic colours · Slate'});
+  choice('finish',{white:'White as Greg built it',birch:'Birch',blue:'Acrylic colors · Sapphire',red:'Acrylic colors · Chilli',grey:'Acrylic colors · Slate'});
   const modes=['Single','Copy','Mirror'], buttons=[];
   let mode='Single';
   function link(){

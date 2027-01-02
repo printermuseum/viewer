@@ -13,13 +13,13 @@ Clone the brand's repo beside this one. `models/`, `sims/` and `guides/` below a
 | `picture.jpg` | square, 480 x 480 |
 | `origin.json` | recreation or mod, and what the check against the maker's files found |
 
-`motion.json` has `machine` and `parts`. All lengths are in the CAD's millimetres, Z up.
+`motion.json` has `machine` and `parts`. All lengths are in the CAD's millimeters, Z up.
 
 - `machine.axes.x` (also `y`, `z`): `dir` the direction the part slides, `zero` the joint's value when the firmware says 0, `sign` 1 or -1, `limits` of the joint, `deg_per_mm` the motor pulley's or screw's turn, `start` the position when switched on. `name` a short word shown at the slider in place of the letter, `"Tank"`. `e` has only `deg_per_mm`; with `limits` it gets a slider too.
 - `machine.nozzle`: the nozzle tip with every joint at 0 (leave it out if there is none). `head`: the axes that move the nozzle, `["x", "z"]` if not given; the others move the bed. `follow`: another text for the "Follow the nozzle" button. `follow_dir`: where its camera stands seen from the nozzle, for a head that hides the nozzle from the usual side, `[-0.4, -1, -0.5]` from below. `front`: degrees to turn the views if the front doesn't face -Y.
 - `machine.switches`: end switches with a lever that moves: `axis`, `lever` and `button` (part names), `rides` (axes that carry the switch), `per_mm`, `offset`, `max` (lever degrees = per_mm x joint + offset, from 0 to max), `press` `{dir, per_deg, offset, max}` (how far the lever pushes the button).
-- `machine.screens` and optional `machine.knob` attach a recorded LCD and its controls to named parts. See [tools/SCREENS.md](tools/SCREENS.md) for the glass corners, colour sources and example.
-- `machine.lamps`: lights on parts, such as a probe's or the LEDs of a board. `part`, `at` (the lens's centre with every joint at 0), `colour`, and `radius` for a round lens or `size` `[x, y, z]` for a chip. `up`, the way the board faces, lets it light the board round it. What turns it on: `switch` (`"z"`: lit while the firmware sees that switch pressed) or `signal`, a name in the run's `leds`, a list of `[seconds, brightness 0 to 1]` where each brightness lasts until the next. `off`: the lens's colour when dark; `strength`: 1 if not given. `rest`: the brightness on the model's own page, where nothing runs.
+- `machine.screens` and optional `machine.knob` attach a recorded LCD and its controls to named parts. See [tools/SCREENS.md](tools/SCREENS.md) for the glass corners, color sources and example.
+- `machine.lamps`: lights on parts, such as a probe's or the LEDs of a board. `part`, `at` (the lens's center with every joint at 0), `colour`, and `radius` for a round lens or `size` `[x, y, z]` for a chip. `up`, the way the board faces, lets it light the board round it. What turns it on: `switch` (`"z"`: lit while the firmware sees that switch pressed) or `signal`, a name in the run's `leds`, a list of `[seconds, brightness 0 to 1]` where each brightness lasts until the next. `off`: the lens's color when dark; `strength`: 1 if not given. `rest`: the brightness on the model's own page, where nothing runs.
 - `machine.boards`: the control boards and how this printer is wired; `tools/leds.py` turns them and a run into `lamps` and the run's `leds`. See [tools/LEDS.md](tools/LEDS.md).
 - `machine.views`: more buttons in the row that says where to look from: `{"Board": {"part": "ELECTRONICS BOARD", "dir": [0.25, -0.35, -1], "hide": ["Covers"]}}`. `dir` points from the part to the eye, `hide` puts groups of `show` away, `show` brings them back (a display that sits in a cover). The model page reads `show` and `views` from `motion.json`, the guide from `machine.json`: change both.
 - `machine.clear`: the "Clear nozzle view" tick box: `{"hide": ["Covers"], "names": "^Lower fan"}`, the groups of `show` and the other parts that hide the nozzle on this printer. `tools/clear_view.py models/NAME` lists what stands in the way. Every printer with a print should have it; `&clear=1` in the address starts with it on.
@@ -27,10 +27,10 @@ Clone the brand's repo beside this one. `models/`, `sims/` and `guides/` below a
 - The guide reads `stock.glb.gz`. If that would be the same file as `model.glb.gz`, leave it out and put `"guide_model": "model"` in `machine.json`.
 - Optional in the timeline: `part_numbers` `{"part name": "maker's number"}` shown under the name on its tile, `"printer": true` for a link from the guide to the printer page.
 - Optional on an entry of `sources`: `"own": true` for steps we worked out from the model ourselves. The guide then shows only its `by` text, without a page and step.
-- Optional extras, each its own small module: `chains[]` with `pitch` in mm for cable carriers whose links aren't 20 mm, `belts[]` with `pitch` in mm, `only` (points above this value across follow the clamp) or `phases` (real teeth, `view/teeth.mjs`); `machine.sleeve` (a cable sleeve that bends with X and Z), `machine.tape` (bands round parallel leads), `machine.narrow` (an axis with less room when another stands high), `machine.opening` `{center, height, width, depth, dir}` for the first view, `machine.put_away` (names of `show` that go away as soon as an axis is moved, such as a printed bowl), a delta with `towers[].pairs` (`view/arms.mjs`), cables with `bow` and `length` (`view/bowline.mjs`), `routedBelts[]` with `centres` (`view/clamped.mjs`), `threads[]` with `"ribbon": true` when the mesh has its thread already. `belts[]` with `dir` and `across_dir`, two perpendicular directions, for a belt that runs at an angle (`view/belt_direction.mjs`). A cable with `wrap` (`{"pitch","gap","colours"}`) gets a spiral jacket that shows its coloured leads (`view/wrap.js`). `boards[].artwork.mask` is the colour of the solder mask when it isn't black. `machine.maker_contacts` (`[{"shapes":[A,B],"reason":TEXT}]`) lists parts that touch in the maker's own drawing, below the page's notes.
+- Optional extras, each its own small module: `chains[]` with `pitch` in mm for cable carriers whose links aren't 20 mm, `belts[]` with `pitch` in mm, `only` (points above this value across follow the clamp) or `phases` (real teeth, `view/teeth.mjs`); `machine.sleeve` (a cable sleeve that bends with X and Z), `machine.tape` (bands round parallel leads), `machine.narrow` (an axis with less room when another stands high), `machine.opening` `{center, height, width, depth, dir}` for the first view, `machine.put_away` (names of `show` that go away as soon as an axis is moved, such as a printed bowl), a delta with `towers[].pairs` (`view/arms.mjs`), cables with `bow` and `length` (`view/bowline.mjs`), `routedBelts[]` with `centres` (`view/clamped.mjs`), `threads[]` with `"ribbon": true` when the mesh has its thread already. `belts[]` with `dir` and `across_dir`, two perpendicular directions, for a belt that runs at an angle (`view/belt_direction.mjs`). A cable with `wrap` (`{"pitch","gap","colours"}`) gets a spiral jacket that shows its colored leads (`view/wrap.js`). `boards[].artwork.mask` is the color of the solder mask when it isn't black. `machine.maker_contacts` (`[{"shapes":[A,B],"reason":TEXT}]`) lists parts that touch in the maker's own drawing, below the page's notes.
 - `machine.panels`: doors and lids with their own slider on the model page (`view/panels.mjs`): `[{"label":"Door","by":"door","max":105,"unit":"°","axis":[0,0,-1],"at":[x,y,z]}]`. Its parts carry `spin.by` with the same name; `"unit":"mm"` slides along `axis` instead of turning.
 - `machine.fans`, `heaters`, `show` (groups that can be hidden: `names`, a regular expression on part names, or `paths`, one on the assembly path), `credit`, `note`. Empty groups don't show.
-- Only for the tool: `replace` (plain shapes for parts you may not share) and `paint` (colours for CAD that has none).
+- Only for the tool: `replace` (plain shapes for parts you may not share) and `paint` (colors for CAD that has none).
 - `parts[]`: `n` node, `name`, `m` its place (16 numbers, column by column), `slide` the axes it slides with, `spin` `{by, axis, at, rate}` if it also turns, with `also` `{axis: rate}` if a second axis turns it too (CoreXY).
 
 `tools/build_model.py` writes both files. It needs the machine exported at home and once more with each motor turned a little (`tools/poses.py` does that with [SolidCraft](https://solidcraft.io)), finds each part's rule from the difference and checks it against the CAD's own places. Any other CAD program that exports GLB works the same way.
@@ -64,7 +64,7 @@ A model is one of two things, and its page says which:
 
 Only when the machine needs it, in `sim.json`: `"colours":["#…",…]` one per nozzle; `"dcExtruder":true` when M101 and M103 switch the extruder motor; `"conveyor":{"start":s,"end":s,"ramp":{…}}` when a belt carries the part out; `"firmwarePage":true` with a `firmware.html` beside it. In `machine.json`: `"tools":[{"nozzle":[dx,dy,dz]},…]` for several nozzles, `"signal"` on fans that share one output, `"wood"` for plywood, `"threads"` to have screw threads drawn on smooth lead screws and bed sensors (see `view/thread.js`), `"finishes"` for real surfaces: plain bare metal (`aluminium`), `brushed` only where a photo of the real part shows the lines, polished metal, powder coat, printed plastic, clear acrylic (see `view/finish.js`).
 
-**Real colours and surfaces, always.** Every part has the colour and surface of the real one, taken from photos of the machine. A frame in the design program's plain grey is not finished. A bed sensor shows the thread on its barrel: `node tools/sensors.mjs models/NAME` finds smooth ones and the site's check refuses them. Never put a picture of something else on a page to fill a gap. In `simulations.json`, `"covers":true` keeps the covers on in the card.
+**Real colors and surfaces, always.** Every part has the color and surface of the real one, taken from photos of the machine. A frame in the design program's plain gray is not finished. A bed sensor shows the thread on its barrel: `node tools/sensors.mjs models/NAME` finds smooth ones and the site's check refuses them. Never put a picture of something else on a page to fill a gap. In `simulations.json`, `"covers":true` keeps the covers on in the card.
 
 `EVENTS.jsonl` has one JSON object per line, from any simulator, or logged from a real printer:
 
@@ -77,7 +77,7 @@ Only when the machine needs it, in `sim.json`: `"colours":["#…",…]` one per 
 {"t": 12.34, "kind": "serial", "dir": "from", "text": "ok"}
 ```
 
-Positions every 15 to 40 ms make a smooth picture. The tool prints how far the motors were from the G-code; more than a few tenths of a millimetre means the recording and the file don't belong together.
+Positions every 15 to 40 ms make a smooth picture. The tool prints how far the motors were from the G-code; more than a few tenths of a millimeter means the recording and the file don't belong together.
 
 ## 3. Look at it
 
@@ -111,9 +111,9 @@ the site. The worker compiles instructions into JavaScript functions.
 
 ## Before you send it
 
-- You may publish the CAD files, and `credit` says whose they are and under which licence.
+- You may publish the CAD files, and `credit` says whose they are and under which license.
 - No Wi-Fi passwords, addresses or names in the G-code or the messages.
-- No meshes from part catalogues that forbid sharing. `replace` in `machine.json` swaps them for plain shapes.
+- No meshes from part catalogs that forbid sharing. `replace` in `machine.json` swaps them for plain shapes.
 
 ### Optional model settings
 
@@ -148,7 +148,7 @@ bilinear blend. Test lengths inside cells as well as at the samples.
 Run `node tests/routes.mjs` to compare Play cable geometry with the original.
 
 A `routedBelts` entry describes an open 6 mm GT2 belt. Provide `name`,
-`colour`, centre height `z`, pitch line `length`, tooth side `sign` (1
+`colour`, center height `z`, pitch line `length`, tooth side `sign` (1
 for left, -1 for right) and `path`. Each point is [x,y,dx,dy] in mm
 with the last two values set to 1 for axes carrying that point and 0
 for fixed coordinates. Include the curves around idlers in the path.
@@ -168,5 +168,5 @@ Share `sims/NAME/` or `models/NAME/`, with `?t=SECONDS` for a moment: each of th
 
 `machine.siblings` {key: title}: a menu under the title to switch between versions of one printer. `machine.ultimaker` loads `view/ultimaker/`: belts whose own teeth run round, clips that follow the head's sleeve, the vase and spool of the Ultimaker 2 family; cable samples come from `lines.bin.gz`.
 `machine.miniSkin` loads `view/skinned.mjs`: joints, skinned wires and chains keyed per axis inside the glTF (LulzBot Mini).
-`machine.special`: rules of one printer (`view/kossel/`, `view/tiny-m.mjs`). `machine.palettes`: colour choices (`view/palettes.mjs`). A cable grid may have three axes.
+`machine.special`: rules of one printer (`view/kossel/`, `view/tiny-m.mjs`). `machine.palettes`: color choices (`view/palettes.mjs`). A cable grid may have three axes.
 `machine.wrap`: a clear spiral round two cables that bend side by side (`view/spiral.mjs`): `spans` (the two cables' names), `pitch`, `width`, `radius`, `thickness`, `length`, `colour`, `opacity`.

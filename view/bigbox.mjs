@@ -98,7 +98,9 @@ export function lower(c,P,j){
   return P
 }
 import {sampleCable as blend} from './routes.js'
+import {laid,sleeves as woven} from './bigbox-loom.mjs'
 export function route(c,j,V,state){
+  if(c.loom)return laid(c,j,V,state)
   if(!c.grid)return chainLine(c,j,V,state)
   if(!state.reference){
     const home=blend(c,{x:0,y:0},V,{}).map(p=>p.toArray())
@@ -129,6 +131,8 @@ export function carriers(T,chains,moving){
 // Bundle stations are distances from the rear spine and tool ties, independently
 // of how much wire continues beyond either tie. Expose the coloured ends.
 export function wraps(T,scene,objects,cables){
+  const loom=cables.find(({c})=>c.loom)?.c.looms
+  if(loom)return woven(T,scene,objects,loom)
   const material=new T.MeshStandardMaterial({color:0x282931,roughness:.84,side:T.DoubleSide})
   const sleeves=[0,1].map(side=>{
     const members=cables.filter(({c})=>c.wrap?.side===side)
@@ -158,3 +162,6 @@ export function wraps(T,scene,objects,cables){
     }
   }
 }
+
+// Panel surfaces follow the chosen finish.
+export {surfaces as choices} from './bigbox-surface.mjs'

@@ -46,18 +46,26 @@ def check(d, gap):
                 v = read(j, data, p["attributes"]["POSITION"]); t = read(j, data, p["indices"]).astype(int).reshape(-1, 3) if "indices" in p else np.arange(len(v)).reshape(-1, 3); vs.append(v); ts.append(t + o); o += len(v)
             cache[k] = (np.vstack(vs), np.vstack(ts)) if vs else None
         return cache[k]
+    for p in P:      # the page puts a part where motion.json says (`m`), whatever the node in the model says
+        if p.get("m") and p["n"] in W: W[p["n"]] = np.array(p["m"], float).reshape(4, 4).T
     unit = np.linalg.norm(next(W[p["n"]] for p in P if p["n"] in W)[:3, 0]); unit = 1000 if unit < .01 else 1
     for q, p in enumerate(P):
         todo = [p["n"]] if p["n"] in W else []
         while todo:
-            i = todo.pop(); todo += N[i].get("children", ())
+            i = todo.pop(); todo += () if p.get("m") else N[i].get("children", ())
             if "mesh" in N[i] and (g := mesh(N[i]["mesh"])):
                 x = sample((g[0] @ W[i][:3, :3].T + W[i][:3, 3]) * unit, g[1], step); pts.append(x); own.append(np.full(len(x), q))
     S = J.get("machine", {}).get("show", {}); R = {k: re.compile(v["names"]) for k, v in S.items() if v.get("names")}
     sets = [set(p["show"]) if p.get("show") else {k for k, r in R.items() if r.search(p["name"])} for p in P]
-    X = np.vstack(pts); O = np.concatenate(own); E = cKDTree(X).query_pairs(gap, output_type="ndarray"); a, b = O[E[:, 0]], O[E[:, 1]]; k = a != b
+    X = np.vstack(pts); O = np.concatenate(own)
     lo, hi = np.full((len(P), 3), np.inf), np.full((len(P), 3), -np.inf); np.minimum.at(lo, O, X); np.maximum.at(hi, O, X)
-    e = np.unique(np.sort(np.stack([a[k], b[k]], 1), 1), axis=0); size = np.bincount(O, minlength=len(P))
+    at = np.concatenate([[0], np.cumsum(np.bincount(O, minlength=len(P)))]); size = np.diff(at); T = {}; e = []      # O is in order: the points of part i are X[at[i]:at[i+1]]
+    for i in np.flatnonzero(size):      # pair by pair, the one with fewer points asks the other: counting every near pair of points at once took many GB on a large model
+        for q in np.flatnonzero((lo[i + 1:] <= hi[i] + gap).all(1) & (hi[i + 1:] >= lo[i] - gap).all(1)) + i + 1:
+            a, b = (i, q) if size[i] <= size[q] else (q, i); x = X[at[a]:at[a + 1]]; x = x[((x >= lo[b] - gap) & (x <= hi[b] + gap)).all(1)]
+            if b not in T: T[b] = cKDTree(X[at[b]:at[b + 1]])
+            if len(x) and np.isfinite(T[b].query(x, distance_upper_bound=gap)[0]).any(): e.append((i, q))
+    e = np.array(e, int).reshape(-1, 2)
     def loose(off):
         on = np.array([not (s & off) for s in sets]) & (size > 0); g = e[on[e[:, 0]] & on[e[:, 1]]]; _, c = connected_components(coo_matrix((np.ones(len(g)), (g[:, 0], g[:, 1])), (len(P), len(P))), False)
         w = np.bincount(c[on], size[on]) if on.any() else []; return {i: c[i] for i in np.flatnonzero(on) if c[i] != np.argmax(w)}

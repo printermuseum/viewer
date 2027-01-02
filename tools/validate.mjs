@@ -43,7 +43,9 @@ for(const {model} of index.models) {
   const gltf=JSON.parse(b.subarray(20,end));
   const reader=attributeReader(b,gltf,end+8);
   for(const m of gltf.meshes) for(const p of m.primitives) mesh(reader,p);
-  for(const {machine,parts} of builds) {
+  for(const {machine,parts,cables=[]} of builds) {
+  // bend() in viewer.js walks through `slide`; without it the page stays empty
+  for(const c of cables) assert.ok(Array.isArray(c.slide) && c.slide.every(x=>machine.axes[x]), model+" "+c.name+": a cable needs `slide`, a list of axes, [] if none");
   assert.deepEqual(smoothSensors({machine,parts},gltf),[],model+": a sensor without its thread");
   for(const p of parts) {
     assert.ok(gltf.meshes[gltf.nodes[p.n].mesh],model+" "+p.name);

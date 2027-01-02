@@ -23,6 +23,7 @@ Each brand has its own repo with its models, prints and guides. Their pages load
 | SeeMeCNC | [seemecnc-models](https://printermuseum.github.io/seemecnc-models/) | [GitHub](https://github.com/printermuseum/seemecnc-models) |
 | Ultimaker | [ultimaker-models](https://printermuseum.github.io/ultimaker-models/) | [GitHub](https://github.com/printermuseum/ultimaker-models) |
 | Single designers and small makers | [other-models](https://printermuseum.github.io/other-models/) | [GitHub](https://github.com/printermuseum/other-models) |
+| Voron | [voron-models](https://printermuseum.github.io/voron-models/) | [GitHub](https://github.com/printermuseum/voron-models) |
 
 ## Put one in your page
 

@@ -2,12 +2,12 @@
 // machine.json: "finishes": [{"names": "^Side", "colours": [[r,g,b]], "kind": "aluminium", "tone": [r,g,b], "along": "z", "strength": 1}], linear colours.
 // names (a pattern) and colours (as in model.glb) say which parts; give one or both. The first entry that fits a part's colour wins.
 // kind: aluminium (plain bare metal, no lines), brushed (lines along `along`, only where a photo of the real part shows them), polished, anodised, powder, printed (layers across `along`, `layer` mm high), rubber.
-// clear = see-through acrylic, stronger where it is seen from the side. plastic = smooth moulded plastic, steel = plain steel.
+// clear = see-through acrylic, stronger where it is seen from the side. tinted = coloured see-through plastic: it filters the light from behind; tone = what white looks like through one sheet. plastic = smooth moulded plastic, steel = plain steel.
 // tone = the new colour. Every entry needs a photo of the real machine behind it.
 const near=(a,b)=>a&&b&&a.every((v,i)=>Math.abs(v-b[i])<.004), KINDS={
   aluminium:{metal:.92,rough:.42,cloud:1}, brushed:{metal:.92,rough:.38,lines:1.7}, polished:{metal:.95,rough:.16}, anodised:{metal:.65,rough:.46,grain:.5},
   powder:{metal:0,rough:.52,grain:1}, printed:{metal:0,rough:.5,layers:1}, rubber:{metal:0,rough:.93,grain:.6},
-  clear:{metal:0,rough:.06}, plastic:{metal:0,rough:.42}, steel:{metal:.9,rough:.30}};
+  clear:{metal:0,rough:.06}, tinted:{metal:0,rough:.06}, plastic:{metal:0,rough:.42}, steel:{metal:.9,rough:.30}};
 export function finishes(list,model){
   const all=list.map(f=>{if(!KINDS[f.kind]) throw new Error(`finishes: no kind "${f.kind}"`); return {...f,is:f.names&&new RegExp(f.names)}});
   return (name,m)=>{const c=model.materials[m]?.pbrMetallicRoughness?.baseColorFactor?.slice(0,3); return all.findIndex(f=>(!f.is||f.is.test(name))&&(!f.colours||f.colours.some(x=>near(x,c)))&&(f.is||f.colours))};
@@ -51,6 +51,10 @@ export function finishLook(material,f){
   if(f.opacity!=null){material.opacity=f.opacity; material.transparent=true; material.depthWrite=false}
   if(f.kind==="clear"){material.transparent=true; material.depthWrite=false; material.opacity=1; if(!f.tone) material.color.setRGB(.86,.93,.96);
     material.customProgramCacheKey=()=>"finish clear"; material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace("#include <normal_fragment_maps>","#include <normal_fragment_maps>\n {float g=1.-abs(dot(normalize(normal),normalize(vViewPosition))); diffuseColor.a=mix(.13,.62,g*g*g);}")}; return}
+  if(f.kind==="tinted"){   // dark things behind stay dark, two sheets behind each other are deeper: what is there is multiplied; where nothing is behind, the sheet shows its own colour (5, 207, 202, 201 = three.js: custom, one minus what is there, times this colour, one)
+    Object.assign(material,{transparent:true,depthWrite:false,opacity:1,blending:5,blendSrc:207,blendDst:202,blendSrcAlpha:207,blendDstAlpha:201});
+    const t=(f.tone||[.6,.6,.6]).map(v=>Math.max(v,.0005)**(1/4.4)); material.customProgramCacheKey=()=>"finish tinted";
+    material.onBeforeCompile=s=>{s.uniforms.fTint={value:t}; s.fragmentShader="uniform vec3 fTint;\n"+s.fragmentShader.replace("#include <dithering_fragment>","{float g=1.-abs(dot(normalize(normal),normalize(vViewPosition))); gl_FragColor=vec4(pow(fTint,vec3(1.+2.5*g*g*g)),1.);}")}; return}
   const body=k.lines?LINES:k.layers?LAYERS:k.grain?GRAIN:k.cloud?CLOUD:"", a=f.along||(k.layers?"z":"");
   material.customProgramCacheKey=()=>"finish "+(k.lines?"lines":k.layers?"layers":k.grain?"grain":k.cloud?"cloud":"plain");
   material.onBeforeCompile=s=>{

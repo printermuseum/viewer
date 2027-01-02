@@ -21,15 +21,15 @@ Keep the glass and knob as separate named parts if you join meshes.
 }
 ```
 
-These dimensions belong to the test rig. Measure the lit rectangle of a real module in the glass part's local millimetres.
+These dimensions belong to the test rig. Measure the lit rectangle of a real module in the glass part's local millimeters.
 List top left, top right, bottom right, bottom left as seen from the front. The viewer applies the part's home transform,
 then follows its movement and visibility. The screen has its own light in both themes.
 
 White on blue is **assumed** for both ST7920 and HD44780. A photo of the lit screen takes precedence.
-Set the model's `on` and `off` to the observed colours and replace `colourSource` with the photo reference.
+Set the model's `on` and `off` to the observed colors and replace `colourSource` with the photo reference.
 The model overrides the recording defaults. Dot fill and the active buzzer's pitch are also estimates here.
 
-The optional knob is a fixed panel part. Give its centre and outward axis at the machine's home position,
+The optional knob is a fixed panel part. Give its center and outward axis at the machine's home position,
 signed degrees per detent and inward travel in mm. For the AVR simulator, put `note knob turn N` immediately
 before `turn N` in the scenario to mark a turn. A click already logs `knob pressed`.
 
@@ -71,12 +71,12 @@ sed 's/{NOZZLE}/200/g;s/{BED}/60/g' parts/fw-sim-avr/scenarios/gcode/small.gco >
 python3 site/tools/pack_run.py "$OUT/events.jsonl" "$OUT/print.gcode" "$OUT/packed"
 ```
 
-### Colour panels and browser checks
+### Color panels and browser checks
 
 A screen track with `format: "rgb565be"` carries two bytes per pixel, high
 byte first, red in bits 15–11, green in 10–5 and blue in 4–0. Frames are
 base64 in row order just like monochrome screens. The viewer uses the recorded
-colour directly, without the assumed LCD palette, margin or dot gaps.
+color directly, without the assumed LCD palette, margin or dot gaps.
 
 The screenshot test covers the test rig and both Printrbot recordings in light
 and dark at 1440×800, 1280×640 and 390×844. It seeks with the slider, checks
